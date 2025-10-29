@@ -10,11 +10,32 @@ export default function Home() {
     section?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const rooms = [
+    {
+      name: "Deluxe Room",
+      price: 500000,
+      images: ["/images/deluxe1.jpg", "/images/deluxe2.jpg"],
+      desc: "A cozy double bed room with elegant interiors and garden view.",
+    },
+    {
+      name: "Suite Room",
+      price: 1000000,
+      images: ["/images/suite1.jpg", "/images/suite2.jpg"],
+      desc: "Spacious suite with king-size bed, balcony, and private lounge.",
+    },
+    {
+      name: "Standard Room",
+      price: 300000,
+      images: ["/images/standard1.jpg", "/images/standard2.jpg"],
+      desc: "Simple and comfortable single bed room ideal for solo travelers.",
+    },
+  ];
+
   return (
     <main className="relative flex flex-col bg-amber-50 text-amber-900">
       <Navbar />
 
-      {/* === HERO SECTION === */}
+      {/* HERO SECTION */}
       <section className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
         <Image
           src="/images/resort-bg.jpg"
@@ -49,11 +70,10 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* === ABOUT SECTION === */}
+      {/* ABOUT SECTION */}
       <section
         id="about"
-        className="min-h-screen flex flex-col items-center justify-center px-6 text-center 
-                   bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200"
+        className="min-h-screen flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200"
       >
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
@@ -77,7 +97,7 @@ export default function Home() {
         </motion.p>
       </section>
 
-      {/* === ROOMS PREVIEW SECTION === */}
+      {/* ROOMS PREVIEW */}
       <section className="min-h-screen bg-gradient-to-b from-amber-200 to-amber-300 flex flex-col items-center justify-center px-6 text-center">
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
@@ -88,39 +108,41 @@ export default function Home() {
           Our Rooms
         </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl">
-          {[
-            {
-              name: "Deluxe Room",
-              img: "/images/deluxe1.jpg",
-              desc: "A cozy double bed room with elegant interiors and garden view.",
-            },
-            {
-              name: "Suite Room",
-              img: "/images/suite1.jpg",
-              desc: "Spacious suite with king-size bed, balcony, and private lounge.",
-            },
-            {
-              name: "Standard Room",
-              img: "/images/standard1.jpg",
-              desc: "Simple and comfortable single bed room ideal for solo travelers.",
-            },
-          ].map((room, i) => (
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl items-stretch">
+          {rooms.map((room, i) => (
             <motion.div
               key={i}
               whileHover={{ scale: 1.03 }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden"
+              className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-full"
             >
-              <Image
-                src={room.img}
-                alt={room.name}
-                width={400}
-                height={250}
-                className="object-cover w-full h-56"
-              />
-              <div className="p-4">
-                <h3 className="font-semibold text-xl">{room.name}</h3>
-                <p className="text-gray-600 mt-2 text-sm">{room.desc}</p>
+              <div className="relative h-56">
+                <Image
+                  src={room.images[0]}
+                  alt={room.name}
+                  fill
+                  className="object-cover rounded-t-2xl"
+                />
+              </div>
+
+              <div className="p-4 flex flex-col flex-1 justify-between">
+                <div>
+                  <h3 className="font-semibold text-xl">{room.name}</h3>
+                  <p className="text-gray-600 mt-2 text-sm">{room.desc}</p>
+                  <p className="text-gray-700 mt-2 font-medium">
+                    Price: IDR {room.price.toLocaleString()}
+                  </p>
+                </div>
+                <motion.a
+                  href={`/checkout?name=${encodeURIComponent(
+                    room.name
+                  )}&price=${room.price}&img=${encodeURIComponent(room.images[0])}`}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="mt-4 px-4 py-2 bg-amber-400 text-amber-900 font-semibold rounded-full shadow hover:bg-amber-500 transition"
+                >
+                  Book Now
+                </motion.a>
               </div>
             </motion.div>
           ))}

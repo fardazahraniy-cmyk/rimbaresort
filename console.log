@@ -1,0 +1,36 @@
+const handleStep2Submit = async () => {
+  if (!paymentMethod) {
+    alert("Please select a payment method");
+    return;
+  }
+
+  if (paymentMethod === "GoPay") {
+    setLoading(true);
+    try {
+      const orderId = `ROOM-${Date.now()}`;
+      const res = await fetch("/api/payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: room.price, orderId }),
+      });
+
+      // Tambahkan console.log untuk cek response
+      console.log("Raw response status:", res.status);  // Status HTTP
+      const data = await res.json();
+      console.log("Midtrans Response:", data);          // Response JSON dari API
+
+      if (data.actions?.[0]?.url) {
+        window.location.href = data.actions[0].url;
+      } else {
+        alert("Payment URL not found.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Payment error. Check console.");
+    } finally {
+      setLoading(false);
+    }
+  } else {
+    setStep(3);
+  }
+};
